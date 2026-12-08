@@ -24,6 +24,30 @@
           "value": "本猜想刻画了在这个开边界模型中，通过单次局部观测把泛型态重建到只差单位相位所需的最少连续量子比特数。"
         }
       },
+      "review": {
+        "boundary_cases": "N=3 is included and empty exterior words are counted once. Every larger length includes both end placements and all interior placements. The one-site and two-site witnesses live in the same exact image.",
+        "correspondence": {
+          "conclusion": "One contiguous triple recovers the generic state up to a unit phase among all actual states. Each selected contiguous pair or singleton separately has a nonzero nonphase witness of ambiguity.",
+          "correspondence": "The length decomposition enumerates every block once by its two exterior lengths. The trace observation, phase orbit and order of the smaller-window witness quantifiers agree with both publication languages.",
+          "definitions": "The amplitudes are ordered products of two fixed complex two-by-two matrices contracted with arbitrary open boundary vectors. C times its adjoint is the same real-algebraic raw trace as the source display.",
+          "hypotheses": "Fixed binary physical and bond dimensions, translation-invariant tensor parameters and the actual open-boundary image. At each N the real polynomial selects a nonempty relatively open dense set of nonzero states.",
+          "reviewer": "site-review-TghzqsGt85mB2eUQ_VnPE0lS81HvcEfr-wS9yI6ko-o",
+          "scope": "Conjecture 9 on one raw local observation. The formal statement makes the minimum length, all placements and real principal genericity explicit. The periodic model and coherent marginalization are separately posed in Conjectures 10 and 8.",
+          "source_statement": "Critch and Morton, arXiv:1210.2812v4, Section 2, Conjecture 9 on p. 6 and p. 7's first-three-site formula. Eq. (2) on p. 5 supplies the exact model. The earliest posted statement is v1, Section II."
+        },
+        "dependencies": "The frozen definitions use Mathlib for finite words, complex matrices, Euclidean subtypes and real polynomials. The solution references TrureTuring e1232e1d7d19b06c360ba2a2ced25cdf56be908e, theorem OpenBoundaryMPSAllWindowC9.result.",
+        "domains": "Words are Fin N → Fin 2, amplitudes and matrix entries are complex, and generic polynomials use real and imaginary full-state coordinates.",
+        "evidence": {
+          "audit_sha256": "13cc91973d70a693766c84def90a82dc7d2140c598495a7395a79310071b80f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "170e56a7132091adcbc052cf7864dd88a571470aeb2e501423bd0047f98aa656"
+        },
+        "nonvacuity": "Two identity matrices and equal first-coordinate boundaries give a constant-one state in the actual image. The target requires a common nonempty principal locus and nonzero witnesses.",
+        "preparer": "site-publication-7296c2aeab854e5d6b9851337f4a9c5dcac56a6d",
+        "reviewer": "site-review-TghzqsGt85mB2eUQ_VnPE0lS81HvcEfr-wS9yI6ko-o",
+        "source_sha256": "6b47e6ff2ec1f8a6e10bb17f9d7fe33bdfd4107aa975f4a9d2130913b116cbf1",
+        "target_digest": "f9d1b4a09293250125df0a4334e640409f938340e384d9fc9eaede8606a60704"
+      },
       "source": {
         "authors": [
           "Andrew Critch",
@@ -35,7 +59,7 @@
         "revision": "7296c2aeab854e5d6b9851337f4a9c5dcac56a6d",
         "sha256": "6b47e6ff2ec1f8a6e10bb17f9d7fe33bdfd4107aa975f4a9d2130913b116cbf1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f9d1b4a09293250125df0a4334e640409f938340e384d9fc9eaede8606a60704"
     }
   }
