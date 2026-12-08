@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Any zero boundary vector gives zero. The target requires a nonzero state in the generic locus and a nonzero ambiguity witness.",
+      "clause": "actual-open-boundary-model",
+      "conclusion": "The subtype of c9OpenBoundary is exactly the amplitude image of Eq. (2) with D=d=2.",
+      "definitions": "List.ofFn lists the site matrices in word order, prod composes them, and dotProduct contracts the left vector by ordinary transpose after multiplying by the right vector.",
+      "dependencies": "Matrix notation, ordered list products and matrix-vector multiplication supply the contraction in Eq. (2).",
+      "hypotheses": "All site matrices are chosen from the same pair of 2 by 2 matrices. Model membership requires exact representability by one common parameter choice.",
+      "nonvacuity": "Taking both matrices to be the identity and both boundary vectors the first coordinate vector produces constant-one amplitudes at every length.",
+      "quantifiers": "The word is a function from the N ordered sites to two physical indices. The definition ranges over both unrestricted complex matrices and both unrestricted complex boundary vectors.",
+      "scope_and_credit": "Andrew Critch and Jason Morton, arXiv:1210.2812v4, Section 2, Eq. (2), p. 5. The open-boundary model is also present in v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exterior of length zero has exactly its empty word. With p=q=0 the formula is the full rank-one outer product.",
+      "clause": "raw-partial-trace",
+      "conclusion": "The u,v entry of C times its adjoint sums psi(aub) times the conjugate of psi(avb) over the same exterior word pair. There is no dividing factor.",
+      "definitions": "The columns are indexed by all pairs of exterior words. The two Fin.append operations place the retained word between the exteriors. Fin.cast transports the word index along the exact length equality.",
+      "dependencies": "Mathlib Fin.append, matrix multiplication and conjugate transpose implement the two exterior sums.",
+      "hypotheses": "The input is a full complex amplitude tensor with p+k+q sites. The computational basis is used for the trace.",
+      "nonvacuity": "A constant-one tensor in the actual image gives every raw entry equal to the number of exterior word pairs.",
+      "quantifiers": "For every allowed length decomposition, p left and q right sites are traced over. The entry ranges over two arbitrary retained words of length k.",
+      "scope_and_credit": "The formula in Section 2, p. 7 gives the first-three-site case explicitly. The manuscript extends the same trace to every placement by retaining both exteriors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length N=3+m includes m=0. The target uses the Euclidean subspace topology in every length.",
+      "clause": "common-generic-locus",
+      "conclusion": "Every state selected by this genericity condition is nonzero and must satisfy all three window clauses.",
+      "definitions": "The two copies of the set of words index the real and imaginary coordinates. G is the subset of the actual image where evaluation of P on those coordinates is nonzero.",
+      "dependencies": "c9RealCoordinates uses real and imaginary parts on the two copies of the full word set. MvPolynomial.eval and the subtype topology express the principal locus.",
+      "hypotheses": "P is a nonzero real multivariate polynomial, and the proposition requires G to be nonempty, open and dense for the topology of the actual-image subtype.",
+      "nonvacuity": "An actual point with nonzero polynomial evaluation is required. A polynomial vanishing identically on the image cannot be used.",
+      "quantifiers": "For every m in the natural numbers a polynomial, and therefore a common locus for that length, is chosen before the target state or any window.",
+      "scope_and_credit": "The single real principal locus states precisely the genericity used for Critch and Morton's real-algebraic observation. The source leaves the exact convention and minimum length implicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value z=1 gives equality. At a nonzero tensor an equality with any scalar fixes that scalar uniquely.",
+      "clause": "unit-phase",
+      "conclusion": "Multiplication by z cancels against its conjugate in each raw partial-trace summand, so the observation is constant on the phase class.",
+      "definitions": "The action is pointwise complex scalar multiplication. Unit phase is exactly norm one in the complex plane.",
+      "dependencies": "The complex norm and function scalar action express the source's S¹ action on the actual image.",
+      "hypotheses": "The comparison admits every complex scalar with norm one.",
+      "nonvacuity": "The unit circle contains 1, and the actual image is stable under multiplication by z by scaling the left boundary vector.",
+      "quantifiers": "For a pair of full amplitude tensors the same scalar z applies at every word.",
+      "scope_and_credit": "Section 2, p. 7 identifies generic fibers with transitive unit-circle action. The source dates to v1 on 10 October 2012.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 there is one block and no exterior. At higher m the left, right and interior placements are included.",
+      "clause": "three-site-recovery",
+      "conclusion": "The fiber on the exact image is one unit-phase orbit. The forward implication gives recovery and the reverse implication expresses phase invariance.",
+      "definitions": "The equality of the two raw observations is equality of the whole matrix indexed by all ordered pairs of three-bit words.",
+      "dependencies": "The clause depends on c9OpenBoundary, c9ReducedDensity and c9SamePhase. The proof imports the fixed raw all-window declaration.",
+      "hypotheses": "The three retained sites are consecutive and exactly one block is observed.",
+      "nonvacuity": "The fiber always contains the target itself. The outer quantifiers require targets in a nonempty open dense subset.",
+      "quantifiers": "For every target in G and every placement p+q=m, the equivalence applies against every actual competitor of the same length, with no genericity restriction on the competitor.",
+      "scope_and_credit": "Conjecture 9, p. 6, and its prefix explanation on p. 7. The manuscript declares universal placement as its explicit strengthening.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=3 there are two eligible pairs. Both end pairs and all interior pairs occur as N increases.",
+      "clause": "two-site-ambiguity",
+      "conclusion": "There exists a competitor with the same two-site matrix that cannot be obtained by multiplying the original tensor by a unit phase.",
+      "definitions": "The p+q=m+1 equation leaves two retained sites. The observation is the same raw Hermitian partial trace with k=2.",
+      "dependencies": "c9ReducedDensity and c9SamePhase state the same equality and phase relation used at three sites.",
+      "hypotheses": "The competitor lies in the full actual image at N=3+m and its amplitude tensor is explicitly nonzero.",
+      "nonvacuity": "The existential is within the same model as the target. Its nonphase condition excludes the original state and every state in its orbit.",
+      "quantifiers": "For each target in G and each contiguous pair a possibly different actual competitor is supplied after the choice of p and q.",
+      "scope_and_credit": "The words 'but no fewer' in Conjecture 9 give the necessity clause for each eligible two-site observation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every site, including both endpoints, belongs to an adjacent pair for N≥3. Tracing that pair to the selected site preserves the witness.",
+      "clause": "one-site-ambiguity",
+      "conclusion": "The competing tensor differs by more than a unit phase. Further tracing the identical singleton observations also preserves the total mass if the empty observation is considered.",
+      "definitions": "The p+q=m+2 equation leaves exactly one retained site. Its two by two raw partial trace uses both exteriors.",
+      "dependencies": "The one-site comparison uses the same two exterior sums. In the fixed proof the usual marginal composition transports the two-site witness.",
+      "hypotheses": "The full competing state is nonzero and shares the observation on the selected site.",
+      "nonvacuity": "There are N singletons for N=3+m, and each existential requires an actual witness distinct up to phase.",
+      "quantifiers": "For each target in G each singleton separately has an actual competitor at the same length.",
+      "scope_and_credit": "Conjecture 9's minimality refers to an individual observation. The explicit singleton clause accounts for the second positive block length below three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "170e56a7132091adcbc052cf7864dd88a571470aeb2e501423bd0047f98aa656",
+  "repository": "lean4human/L4H-20261208-224917-F52E-CritchMortonOpenBoundaryMPSRecovery",
+  "reviewer_operation": "site-review-TghzqsGt85mB2eUQ_VnPE0lS81HvcEfr-wS9yI6ko-o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Eq. (2) defines the exact image and the formula following Conjecture 9 pairs the amplitude and conjugate amplitude at identical exterior indices. The frozen manuscript and Target give that same observation at every position, including the source's explicit prefix. Both parts of the conjecture are present: three sites separate phase orbits against all actual competitors, and each smaller block has its own nonphase competitor. The source note identifies the all-placement and minimum-length conventions. Its physical unit-norm reading is addressed separately by the cited fixed normalized theorem.",
+  "source_digest": "6b47e6ff2ec1f8a6e10bb17f9d7fe33bdfd4107aa975f4a9d2130913b116cbf1",
+  "target_id": "proposition"
+}

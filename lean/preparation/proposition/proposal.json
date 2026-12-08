@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $S_N$ for the actual image of the amplitudes $\\psi_w=b_0^{\\mathsf T}A_{w_1}\\cdots A_{w_N}b_1$ with two fixed complex $2\\times 2$ matrices and arbitrary complex boundary vectors.",
+      "id": "actual-open-boundary-model",
+      "lean_fragment": "abbrev C9Word (n : ℕ) := Fin n → Fin 2\n\n/-- The actual image of the translation-invariant open-boundary parametrization. -/\ndef c9OpenBoundary (n : ℕ) : Set (C9Word n → ℂ) :=\n  {ψ | ∃ (A₀ A₁ : Matrix (Fin 2) (Fin 2) ℂ) (b₀ b₁ : Fin 2 → ℂ),\n    ψ = fun w => dotProduct b₀\n      ((List.ofFn fun i => (![A₀, A₁] : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ) (w i)).prod\n        *ᵥ b₁)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A block of $k$ sites has $p$ left and $q$ right exterior sites, where $p+k+q=N$. For words $u,v$ on the block, use the unnormalized partial trace\n\n$$Q_{p,k,q}(\\psi)_{u,v}=\\sum_{a\\in\\{0,1\\}^p,\\ b\\in\\{0,1\\}^q}\\psi_{aub}\\overline{\\psi_{avb}}.$$",
+      "id": "raw-partial-trace",
+      "lean_fragment": "noncomputable def c9ReducedDensity {n : ℕ} (p k q : ℕ) (h : (p + k) + q = n)\n    (ψ : C9Word n → ℂ) : Matrix (C9Word k) (C9Word k) ℂ :=\n  let C : Matrix (C9Word k) (C9Word p × C9Word q) ℂ := fun u ab =>\n    let w := Fin.append (Fin.append ab.1 u) ab.2\n    ψ (fun i => w (Fin.cast h.symm i))\n  C * Cᴴ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each length, the formal target uses one nonzero real polynomial in the real and imaginary parts of the full amplitudes. Its nonvanishing locus in $S_N$ is nonempty, relatively open and dense in the Euclidean topology, consists of nonzero states, and serves all the stated blocks at that length.",
+      "id": "common-generic-locus",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ P : MvPolynomial (C9Word (3 + m) ⊕ C9Word (3 + m)) ℝ,\n    P ≠ 0 ∧\n    let G : Set (c9OpenBoundary (3 + m)) :=\n      {ψ | MvPolynomial.eval (c9RealCoordinates ψ.val) P ≠ 0}\n    G.Nonempty ∧ IsOpen G ∧ Dense G ∧\n    ∀ ψ : c9OpenBoundary (3 + m), ψ ∈ G →\n      ψ.val ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Phase equivalence means $\\phi=z\\psi$ for a complex scalar $z$ with $|z|=1$.",
+      "id": "unit-phase",
+      "lean_fragment": "def c9SamePhase {n : ℕ} (φ ψ : C9Word n → ℂ) : Prop :=\n  ∃ z : ℂ, ‖z‖ = 1 ∧ φ = z • ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reduced density matrix on any one block of three consecutive sites determines the full state among all states in the model up to a unit phase.",
+      "id": "three-site-recovery",
+      "lean_fragment": "(∀ p q : ℕ, p + q = m → ∀ h : (p + 3) + q = 3 + m,\n        ∀ φ : c9OpenBoundary (3 + m),\n          c9ReducedDensity p 3 q h φ.val = c9ReducedDensity p 3 q h ψ.val ↔\n            c9SamePhase φ.val ψ.val) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each block of one or two consecutive sites, a nonzero state in the model has the same reduced density matrix on that block and is not a phase multiple of the original state. The competing state may depend on the block.",
+      "id": "two-site-ambiguity",
+      "lean_fragment": "(∀ p q : ℕ, p + q = m + 1 → ∀ h : (p + 2) + q = 3 + m,\n        ∃ φ : c9OpenBoundary (3 + m), φ.val ≠ 0 ∧\n          c9ReducedDensity p 2 q h φ.val = c9ReducedDensity p 2 q h ψ.val ∧\n            ¬ c9SamePhase φ.val ψ.val) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each block of one or two consecutive sites, a nonzero state in the model has the same reduced density matrix on that block and is not a phase multiple of the original state. The competing state may depend on the block.",
+      "id": "one-site-ambiguity",
+      "lean_fragment": "(∀ p q : ℕ, p + q = m + 2 → ∀ h : (p + 1) + q = 3 + m,\n        ∃ φ : c9OpenBoundary (3 + m), φ.val ≠ 0 ∧\n          c9ReducedDensity p 1 q h φ.val = c9ReducedDensity p 1 q h ψ.val ∧\n            ¬ c9SamePhase φ.val ψ.val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7296c2aeab854e5d6b9851337f4a9c5dcac56a6d",
+  "reading": {
+    "en": {
+      "contribution": "The fixed proposition covers each three-site placement at every length N≥3 and asks for ambiguity on each strictly shorter nonempty contiguous block on the same generic locus.",
+      "credit": "Andrew Critch and Jason Morton posed Conjecture 9 in arXiv:1210.2812v1 in 2012 and retained it in the 2014 SIGMA article. TrureTuring gives formal raw and unit-norm results. Its coherent reconstruction supplier credits Haobo Ma and Wenlin Zhang under CC BY 4.0.",
+      "motivation": "A single reduced density matrix is a local observation of a pure state. The conjecture asks how many consecutive qubits that observation must retain in the binary bond-two open-boundary model.",
+      "statement": "For every $N\\ge 3$, does a generic translation-invariant open-boundary matrix product state on $N$ qubits with $D=d=2$ have the following property?\n\nThe reduced density matrix on any one block of three consecutive sites determines the full state among all states in the model up to a unit phase. For each block of one or two consecutive sites, a nonzero state in the model has the same reduced density matrix on that block and is not a phase multiple of the original state. The competing state may depend on the block.",
+      "title": "Critch–Morton Conjecture 9 on Open-Boundary Matrix Product State Recovery"
+    },
+    "zh": {
+      "contribution": "冻结命题覆盖每个长度 N≥3 的所有连续三位区块，并要求在同一个泛型集合上，每个更短的非空连续区块都存在歧义。",
+      "credit": "Andrew Critch 与 Jason Morton 于 2012 年在 arXiv:1210.2812v1 提出猜想 9，2014 年 SIGMA 版保留该猜想。TrureTuring 给出原始偏迹与单位范数版本的形式定理，其相干重建沿用 Haobo Ma 与 Wenlin Zhang 的 CC BY 4.0 成果。",
+      "motivation": "单个约化密度矩阵给出纯态的局部观测。原猜想询问在物理维数与键维数均为二的开边界模型中，这种观测要保留多少个相邻量子比特。",
+      "statement": "对每个 $N\\ge 3$，由 $N$ 个量子比特组成、满足 $D=d=2$ 的泛型平移不变开边界矩阵乘积态，是否具有以下性质？\n\n任取一个连续三位区块，其约化密度矩阵在整个模型内唯一确定全态，允许相差一个单位相位。对于每个连续一位或两位区块，模型内都存在一个非零态，在该区块具有相同的约化密度矩阵，且与原态不只相差一个相位。这个竞争态可以随区块改变。",
+      "title": "Critch–Morton 关于开边界矩阵乘积态重建的猜想 9"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-224917-F52E-CritchMortonOpenBoundaryMPSRecovery",
+  "review_scope": {
+    "boundary_cases": "N=3 is included and empty exterior words are counted once. Every larger length includes both end placements and all interior placements. The one-site and two-site witnesses live in the same exact image.",
+    "correspondence": {
+      "conclusion": "One contiguous triple recovers the generic state up to a unit phase among all actual states. Each selected contiguous pair or singleton separately has a nonzero nonphase witness of ambiguity.",
+      "correspondence": "The length decomposition enumerates every block once by its two exterior lengths. The trace observation, phase orbit and order of the smaller-window witness quantifiers agree with both publication languages.",
+      "definitions": "The amplitudes are ordered products of two fixed complex two-by-two matrices contracted with arbitrary open boundary vectors. C times its adjoint is the same real-algebraic raw trace as the source display.",
+      "hypotheses": "Fixed binary physical and bond dimensions, translation-invariant tensor parameters and the actual open-boundary image. At each N the real polynomial selects a nonempty relatively open dense set of nonzero states.",
+      "reviewer": "site-review-TghzqsGt85mB2eUQ_VnPE0lS81HvcEfr-wS9yI6ko-o",
+      "scope": "Conjecture 9 on one raw local observation. The formal statement makes the minimum length, all placements and real principal genericity explicit. The periodic model and coherent marginalization are separately posed in Conjectures 10 and 8.",
+      "source_statement": "Critch and Morton, arXiv:1210.2812v4, Section 2, Conjecture 9 on p. 6 and p. 7's first-three-site formula. Eq. (2) on p. 5 supplies the exact model. The earliest posted statement is v1, Section II."
+    },
+    "dependencies": "The frozen definitions use Mathlib for finite words, complex matrices, Euclidean subtypes and real polynomials. The solution references TrureTuring e1232e1d7d19b06c360ba2a2ced25cdf56be908e, theorem OpenBoundaryMPSAllWindowC9.result.",
+    "domains": "Words are Fin N → Fin 2, amplitudes and matrix entries are complex, and generic polynomials use real and imaginary full-state coordinates.",
+    "nonvacuity": "Two identity matrices and equal first-coordinate boundaries give a constant-one state in the actual image. The target requires a common nonempty principal locus and nonzero witnesses.",
+    "preparer": "site-publication-7296c2aeab854e5d6b9851337f4a9c5dcac56a6d",
+    "reviewer": "site-review-TghzqsGt85mB2eUQ_VnPE0lS81HvcEfr-wS9yI6ko-o",
+    "source_sha256": "6b47e6ff2ec1f8a6e10bb17f9d7fe33bdfd4107aa975f4a9d2130913b116cbf1",
+    "target_digest": "f9d1b4a09293250125df0a4334e640409f938340e384d9fc9eaede8606a60704"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrew Critch",
+      "Jason Morton"
+    ],
+    "locator": "Section 2, Conjecture 9 on printed and PDF p. 6, the first-three-qubit formula on p. 7, and Eq. (2) on p. 5 for the state model.",
+    "path": "README.md",
+    "prior_credit": "Critch and Morton pose Conjecture 9 and give its raw prefix density formula. At TrureTuring revision e1232e1d7d19b06c360ba2a2ced25cdf56be908e, D5.S3.Quantum.TensorNetworks.OpenBoundaryMPSAllWindowC9.result proves the raw all-placement target and D5.S3.Quantum.TensorNetworks.OpenBoundaryMPSNormalizedC9.result supplies the unit-norm reading of the same conjecture. The proof uses the three-site coherent reconstruction from work by Haobo Ma and Wenlin Zhang on Conjecture 8, attributed under CC BY 4.0 in the upstream library.",
+    "revision": "7296c2aeab854e5d6b9851337f4a9c5dcac56a6d",
+    "sha256": "6b47e6ff2ec1f8a6e10bb17f9d7fe33bdfd4107aa975f4a9d2130913b116cbf1"
+  },
+  "source_digest": "6b47e6ff2ec1f8a6e10bb17f9d7fe33bdfd4107aa975f4a9d2130913b116cbf1",
+  "sources": {
+    "README.md": {
+      "sha256": "6b47e6ff2ec1f8a6e10bb17f9d7fe33bdfd4107aa975f4a9d2130913b116cbf1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Data.Fin.Tuple.Basic\nimport Mathlib.Data.List.OfFn\nimport Mathlib.LinearAlgebra.Matrix.ConjTranspose\nimport Mathlib.LinearAlgebra.Matrix.Notation\nimport Mathlib.RingTheory.MvPolynomial.Basic\n\nopen scoped Matrix\n\nabbrev C9Word (n : ℕ) := Fin n → Fin 2\n\n/-- The actual image of the translation-invariant open-boundary parametrization. -/\ndef c9OpenBoundary (n : ℕ) : Set (C9Word n → ℂ) :=\n  {ψ | ∃ (A₀ A₁ : Matrix (Fin 2) (Fin 2) ℂ) (b₀ b₁ : Fin 2 → ℂ),\n    ψ = fun w => dotProduct b₀\n      ((List.ofFn fun i => (![A₀, A₁] : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ) (w i)).prod\n        *ᵥ b₁)}\n\ndef c9RealCoordinates {n : ℕ} (ψ : C9Word n → ℂ) : C9Word n ⊕ C9Word n → ℝ :=\n  Sum.elim (fun w => (ψ w).re) (fun w => (ψ w).im)\n\n/-- Tracing out both exteriors gives the Gram matrix of the amplitude columns. -/\nnoncomputable def c9ReducedDensity {n : ℕ} (p k q : ℕ) (h : (p + k) + q = n)\n    (ψ : C9Word n → ℂ) : Matrix (C9Word k) (C9Word k) ℂ :=\n  let C : Matrix (C9Word k) (C9Word p × C9Word q) ℂ := fun u ab =>\n    let w := Fin.append (Fin.append ab.1 u) ab.2\n    ψ (fun i => w (Fin.cast h.symm i))\n  C * Cᴴ\n\ndef c9SamePhase {n : ℕ} (φ ψ : C9Word n → ℂ) : Prop :=\n  ∃ z : ℂ, ‖z‖ = 1 ∧ φ = z • ψ\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ P : MvPolynomial (C9Word (3 + m) ⊕ C9Word (3 + m)) ℝ,\n    P ≠ 0 ∧\n    let G : Set (c9OpenBoundary (3 + m)) :=\n      {ψ | MvPolynomial.eval (c9RealCoordinates ψ.val) P ≠ 0}\n    G.Nonempty ∧ IsOpen G ∧ Dense G ∧\n    ∀ ψ : c9OpenBoundary (3 + m), ψ ∈ G →\n      ψ.val ≠ 0 ∧\n      (∀ p q : ℕ, p + q = m → ∀ h : (p + 3) + q = 3 + m,\n        ∀ φ : c9OpenBoundary (3 + m),\n          c9ReducedDensity p 3 q h φ.val = c9ReducedDensity p 3 q h ψ.val ↔\n            c9SamePhase φ.val ψ.val) ∧\n      (∀ p q : ℕ, p + q = m + 1 → ∀ h : (p + 2) + q = 3 + m,\n        ∃ φ : c9OpenBoundary (3 + m), φ.val ≠ 0 ∧\n          c9ReducedDensity p 2 q h φ.val = c9ReducedDensity p 2 q h ψ.val ∧\n            ¬ c9SamePhase φ.val ψ.val) ∧\n      (∀ p q : ℕ, p + q = m + 2 → ∀ h : (p + 1) + q = 3 + m,\n        ∃ φ : c9OpenBoundary (3 + m), φ.val ≠ 0 ∧\n          c9ReducedDensity p 1 q h φ.val = c9ReducedDensity p 1 q h ψ.val ∧\n            ¬ c9SamePhase φ.val ψ.val)\n",
+    "state": "preparing",
+    "target_digest": "f9d1b4a09293250125df0a4334e640409f938340e384d9fc9eaede8606a60704"
+  },
+  "target_id": "proposition"
+}
