@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-224917-F52E-CritchMortonOpenBoundaryMPSRecovery",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $N\\ge 3$, does a generic translation-invariant open-boundary matrix product state on $N$ qubits with $D=d=2$ have the following property?\n\nThe reduced density matrix on any one block of three consecutive sites determines the full state among all states in the model up to a unit phase. For each block of one or two consecutive sites, a nonzero state in the model has the same reduced density matrix on that block and is not a phase multiple of the original state. The competing state may depend on the block.",
+          "title": "Critch–Morton Conjecture 9 on Open-Boundary Matrix Product State Recovery",
+          "value": "It would establish that three adjacent qubits are necessary and sufficient to recover a generic open-boundary state up to phase from one reduced density matrix."
+        },
+        "zh": {
+          "statement": "对每个 $N\\ge 3$，由 $N$ 个量子比特组成、满足 $D=d=2$ 的泛型平移不变开边界矩阵乘积态，是否具有以下性质？\n\n任取一个连续三位区块，其约化密度矩阵在整个模型内唯一确定全态，允许相差一个单位相位。对于每个连续一位或两位区块，模型内都存在一个非零态，在该区块具有相同的约化密度矩阵，且与原态不只相差一个相位。这个竞争态可以随区块改变。",
+          "title": "Critch–Morton 关于开边界矩阵乘积态重建的猜想 9",
+          "value": "本猜想刻画了在这个开边界模型中，通过单次局部观测把泛型态重建到只差单位相位所需的最少连续量子比特数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrew Critch",
+          "Jason Morton"
+        ],
+        "locator": "Section 2, Conjecture 9 on printed and PDF p. 6, the first-three-qubit formula on p. 7, and Eq. (2) on p. 5 for the state model.",
+        "path": "README.md",
+        "prior_credit": "Critch and Morton pose Conjecture 9 and give its raw prefix density formula. At TrureTuring revision e1232e1d7d19b06c360ba2a2ced25cdf56be908e, D5.S3.Quantum.TensorNetworks.OpenBoundaryMPSAllWindowC9.result proves the raw all-placement target and D5.S3.Quantum.TensorNetworks.OpenBoundaryMPSNormalizedC9.result supplies the unit-norm reading of the same conjecture. The proof uses the three-site coherent reconstruction from work by Haobo Ma and Wenlin Zhang on Conjecture 8, attributed under CC BY 4.0 in the upstream library.",
+        "revision": "7296c2aeab854e5d6b9851337f4a9c5dcac56a6d",
+        "sha256": "6b47e6ff2ec1f8a6e10bb17f9d7fe33bdfd4107aa975f4a9d2130913b116cbf1"
+      },
+      "state": "preparing",
+      "target_digest": "f9d1b4a09293250125df0a4334e640409f938340e384d9fc9eaede8606a60704"
+    }
+  }
 }
